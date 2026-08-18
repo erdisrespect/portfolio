@@ -1,0 +1,359 @@
+---
+// ========== تنظیمات شما ==========
+const musicFile = "/music.mp3"; // فایل موسیقی رو در public/ قرار بده
+
+// درباره شما
+const aboutText = "I'm Hossein, I've worked in networking and pentesting, and I get what computers do. I write Python code—nothing groundbreaking. I also teach some AI and tech stuff to students. Learning as I go, basically.";
+
+// فکت‌های درباره شما
+const facts = [
+  "Worked in networking and pentesting",
+  "Into AI and Machine Learning (still learning)",
+  "Teaching AI and Excel stuff to students",
+  "Running a computer services shop in Gilan",
+  "Enjoy sharing what I know with others",
+  "Gamer (yeah, I waste time on games)",
+  "Love music—Metal is my thing"
+];
+
+// کارهای جالب
+const coolStuff = [
+  { title: "Building offline Persian RAG systems", link: "/projects" },
+  { title: "Teaching AI and Excel", link: "/projects" },
+  { title: "Developing AI applications", link: "/projects" },
+  { title: "Python programming education", link: "/projects" },
+  { title: "Online course instruction", link: "/projects" }
+];
+
+// شبکه‌های اجتماعی
+const socialLinks = [
+  { name: "Github", url: "https://github.com/erdisrespect" },
+  { name: "Telegram", url: "https://t.me/hossein1st" },
+  { name: "Twitter", url: "https://x.com/hossein1st" },
+  { name: "Instagram", url: "https://www.instagram.com/hossein1st_me" }
+];
+---
+
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hossein - AI Developer & Instructor" />
+  <title>Hossein - Developer & AI Instructor</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background-color: #fafafa;
+      color: #000000;
+      line-height: 1.6;
+      padding: 40px 20px 80px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* ========== HEADER - باکس اول با دکمه پلی ==========  */
+    header {
+      display: flex;
+      gap: 20px;
+      margin-top: 40px;
+      margin-bottom: 40px;
+      padding: 20px;
+      border: 1px solid #d0d0d0;
+      border-radius: 12px;
+      background-color: #ffffff;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      gap: 20px;
+      flex: 1;
+      align-items: flex-start;
+    }
+
+    .profile-pic {
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+      border: 1px solid #d0d0d0;
+      border-radius: 8px;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      overflow: hidden;
+    }
+
+    .profile-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .header-content {
+      flex: 1;
+    }
+
+    h1 {
+      font-size: 1.4em;
+      font-weight: bold;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      font-size: 0.95em;
+    }
+
+    .nav-links a {
+      color: #0000ee;
+      text-decoration: underline;
+      margin-right: 20px;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: #551a8b;
+    }
+
+    /* دکمه پلی - در انتهای باکس اول */
+    .play-btn {
+      width: 45px;
+      height: 45px;
+      border: 1px solid #d0d0d0;
+      border-radius: 8px;
+      background-color: #ffffff;
+      font-size: 1.3em;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      color: #000;
+      flex-shrink: 0;
+    }
+
+    .play-btn:hover {
+      background-color: #f5f5f5;
+      border-color: #999;
+    }
+
+    .play-btn:active {
+      transform: scale(0.95);
+    }
+
+    .play-btn.playing {
+      background-color: #f0f0f0;
+    }
+
+    audio {
+      display: none;
+    }
+
+    /* ========== SECTIONS ==========  */
+    section {
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid #d0d0d0;
+      border-radius: 12px;
+      background-color: #ffffff;
+    }
+
+    p {
+      margin-bottom: 15px;
+      text-align: justify;
+      font-size: 0.95em;
+      line-height: 1.7;
+    }
+
+    h2 {
+      font-weight: bold;
+      font-size: 1.1em;
+      margin-bottom: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    ul {
+      margin-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      font-size: 0.95em;
+      line-height: 1.5;
+    }
+
+    a {
+      color: #0000ee;
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: #551a8b;
+    }
+
+    .email-section {
+      margin: 20px 0 0 0;
+    }
+
+    .section-heading {
+      font-weight: bold;
+      margin: 0 0 15px 0;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .header-left {
+        width: 100%;
+        gap: 15px;
+      }
+
+      .profile-pic {
+        width: 70px;
+        height: 70px;
+        font-size: 35px;
+      }
+
+      body {
+        padding: 20px 15px;
+      }
+
+      section {
+        padding: 15px;
+        border-radius: 10px;
+      }
+
+      h1 {
+        font-size: 1.2em;
+      }
+
+      h2 {
+        font-size: 1em;
+      }
+
+      .nav-links a {
+        display: block;
+        margin-bottom: 8px;
+        margin-right: 0;
+      }
+
+      .play-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1em;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header - باکس اول با دکمه پلی -->
+    <header>
+      <div class="header-left">
+        <div class="profile-pic">
+          <img src="/profile-pic.jpg" alt="Hossein" />
+        </div>
+        <div class="header-content">
+          <h1>Hossein</h1>
+          <div class="nav-links">
+            <a href="/blog">Blog</a> • 
+            <a href="/projects">Projects</a>
+          </div>
+        </div>
+      </div>
+      <button id="playBtn" class="play-btn" title="Play Music">▶</button>
+      <audio id="audioPlayer">
+        <source src={musicFile} type="audio/mpeg" />
+      </audio>
+    </header>
+
+    <!-- معرفی -->
+    <section>
+      <p>
+        {aboutText}
+      </p>
+
+      <div class="section-heading">Facts about me:</div>
+      <ul>
+        {facts.map(fact => (
+          <li>{fact}</li>
+        ))}
+      </ul>
+
+      <div class="email-section">
+        Email: <a href="mailto:hossein1st.me@gmail.com">hossein1st.me@gmail.com</a>
+      </div>
+    </section>
+
+    <!-- Cool Stuff -->
+    <section>
+      <div class="section-heading">Cool stuff I do:</div>
+      <ul>
+        {coolStuff.map(item => (
+          <li><a href={item.link}>{item.title}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- شبکه‌های اجتماعی -->
+    <section>
+      <div class="section-heading">Find me on:</div>
+      <ul>
+        {socialLinks.map(social => (
+          <li><a href={social.url}>{social.name}</a></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const playBtn = document.getElementById('playBtn');
+    const audioPlayer = document.getElementById('audioPlayer');
+
+    let isPlaying = false;
+
+    playBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        audioPlayer.pause();
+        playBtn.textContent = '▶';
+        playBtn.classList.remove('playing');
+        isPlaying = false;
+      } else {
+        audioPlayer.play();
+        playBtn.textContent = '⏸';
+        playBtn.classList.add('playing');
+        isPlaying = true;
+      }
+    });
+
+    audioPlayer.addEventListener('ended', () => {
+      playBtn.textContent = '▶';
+      playBtn.classList.remove('playing');
+      isPlaying = false;
+    });
+  </script>
+</body>
+</html>

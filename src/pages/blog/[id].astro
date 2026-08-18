@@ -1,0 +1,441 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const blogPosts = {
+  "1": {
+    title: "Getting Started with RAG Systems",
+    date: "2024-01-15",
+    author: "Hossein",
+    content: `RAG (Retrieval-Augmented Generation) is a powerful technique that combines retrieval-based and generation-based approaches. This guide will help you get started.
+
+## What is RAG?
+
+RAG is a framework for augmenting large language models with custom knowledge. Instead of relying solely on training data, RAG retrieves relevant documents from a knowledge base.
+
+## Why Use RAG?
+
+1. **Reduced Hallucinations** - Ground responses in retrieved documents
+2. **Up-to-date Knowledge** - Update knowledge base without retraining
+3. **Cost-effective** - No expensive fine-tuning needed
+4. **Transparency** - Users can see information sources
+
+## Building Your First RAG System
+
+The basic architecture has three components:
+
+1. A vector database for storing embeddings
+2. A retrieval module to fetch relevant documents
+3. A generation module (LLM) to create responses
+
+### Step 1: Prepare Your Data
+
+Collect documents relevant to your domain. Quality matters!
+
+### Step 2: Create Embeddings
+
+Convert documents to vector embeddings using models like OpenAI's embeddings or Sentence Transformers.
+
+### Step 3: Store in Vector Database
+
+Use Pinecone, Weaviate, or Milvus to store embeddings efficiently.
+
+### Step 4: Implement Retrieval
+
+Create a pipeline that queries the database and fetches relevant documents.
+
+### Step 5: Connect to LLM
+
+Pass retrieved documents with user questions to your language model.
+
+## Best Practices
+
+- Keep your knowledge base updated regularly
+- Use semantic search for better relevance
+- Implement feedback mechanisms
+- Monitor and log queries for improvement
+
+## Conclusion
+
+RAG systems are the future of AI applications. They offer practical ways to build accurate, reliable systems.`
+  },
+  "2": {
+    title: "Python Best Practices for AI Development",
+    date: "2024-01-10",
+    author: "Hossein",
+    content: `Writing clean, maintainable code is crucial for AI projects. Here are best practices that improve efficiency and scalability.
+
+## Code Organization
+
+Structure projects logically from the start:
+
+- data/ - Data loading and processing
+- models/ - Model architectures
+- utils/ - Utility functions
+- config/ - Configuration files
+- tests/ - Unit tests
+
+## Use Type Hints
+
+Python 3.5+ supports type hints for better readability:
+
+\`\`\`python
+def train_model(data: list[float], epochs: int) -> Model:
+    return model
+\`\`\`
+
+## Error Handling
+
+Always handle exceptions gracefully:
+
+\`\`\`python
+try:
+    model = load_model('model.pkl')
+except FileNotFoundError:
+    print("Model not found. Training new model...")
+\`\`\`
+
+## Logging Instead of Print
+
+Use the logging module for better control:
+
+\`\`\`python
+import logging
+logging.info("Model training started")
+logging.warning("Low memory warning")
+\`\`\`
+
+## Virtual Environments
+
+Always manage dependencies with virtual environments:
+
+\`\`\`bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+\`\`\`
+
+## Documentation
+
+Document code thoroughly with docstrings:
+
+\`\`\`python
+def preprocess_data(data):
+    """Preprocess input data for model training."""
+    pass
+\`\`\`
+
+## Testing
+
+Write unit tests for your functions:
+
+\`\`\`python
+import unittest
+
+class TestPreprocessing(unittest.TestCase):
+    def test_normalization(self):
+        result = normalize_data([1, 2, 3])
+        self.assertEqual(result, [0.33, 0.67, 1.0])
+\`\`\`
+
+## Conclusion
+
+These practices significantly improve code quality. Start small and implement gradually!`
+  },
+  "3": {
+    title: "Introduction to Machine Learning",
+    date: "2024-01-05",
+    author: "Hossein",
+    content: `Machine Learning is transforming technology. If you're new to ML, this guide helps you understand fundamentals.
+
+## What is Machine Learning?
+
+ML enables systems to learn and improve from experience without explicit programming. Systems identify patterns and make predictions.
+
+## Types of Machine Learning
+
+### Supervised Learning
+
+Training with labeled data to map inputs to outputs:
+- Predicting house prices
+- Email spam classification
+- Sentiment analysis
+
+### Unsupervised Learning
+
+Working with unlabeled data to discover patterns:
+- Customer segmentation
+- Anomaly detection
+- Data clustering
+
+### Reinforcement Learning
+
+Agent learns by interacting with environment:
+- Game AI
+- Robotics
+- Autonomous vehicles
+
+## The ML Workflow
+
+1. Data Collection
+2. Data Preparation
+3. Exploratory Analysis
+4. Feature Engineering
+5. Model Selection
+6. Model Training
+7. Evaluation
+8. Hyperparameter Tuning
+9. Deployment
+
+## Key Concepts
+
+### Training and Test Sets
+
+Never train and test on same data. Split:
+- 70-80% for training
+- 20-30% for testing
+
+### Overfitting and Underfitting
+
+- Overfitting: Model learns noise, poor on new data
+- Underfitting: Model too simple, poor overall
+
+### Cross-validation
+
+Use k-fold cross-validation for reliable estimates.
+
+## Getting Started
+
+1. Learn Python and NumPy
+2. Study pandas for data manipulation
+3. Explore scikit-learn
+4. Practice on real datasets
+5. Participate in competitions
+
+## Resources
+
+- Kaggle: Real datasets
+- Coursera: Andrew Ng's ML course
+- Fast.ai: Practical deep learning
+- Scikit-learn: Official documentation
+
+## Conclusion
+
+Everyone starts as a beginner. Practice regularly and gradually tackle complex problems!`
+  },
+  "4": {
+    title: "Teaching AI to Beginners",
+    date: "2023-12-28",
+    author: "Hossein",
+    content: `Teaching AI to beginners is rewarding but challenging. Based on my experience, here are strategies that work.
+
+## Start with Fundamentals
+
+Before complex algorithms, ensure students understand:
+- Basic statistics and probability
+- Linear algebra concepts
+- Python programming fundamentals
+
+## Use Real-World Examples
+
+Make abstract concepts concrete:
+- Netflix movie recommendations (collaborative filtering)
+- Email filters (classification)
+- Image recognition (computer vision)
+
+## Progressive Complexity
+
+Start simple and gradually increase:
+
+### Week 1-2: Python Basics
+- Variables and data types
+- Functions and loops
+- List comprehension
+
+### Week 3-4: Data Manipulation
+- Pandas basics
+- Data cleaning
+- Exploratory analysis
+
+### Week 5-6: ML Fundamentals
+- Supervised vs unsupervised
+- Training and testing
+- Linear regression
+
+### Week 7-8: Practical Projects
+- Build complete ML projects
+- Apply to real data
+
+## Interactive Learning
+
+Theory alone isn't enough. Students learn better by:
+- Coding during lectures
+- Working on projects
+- Debugging their code
+- Group discussions
+
+## Common Mistakes to Avoid
+
+1. Going too fast - Let concepts sink in
+2. Ignoring mathematics - Intuition needs rigor
+3. Only teaching theory - Hands-on practice essential
+4. Using toy datasets - Real data teaches lessons
+
+## Creating Engaging Assignments
+
+Good assignments should:
+- Have clear objectives
+- Be achievable in reasonable time
+- Build on previous knowledge
+- Encourage experimentation
+- Allow creativity
+
+## Handling Frustration
+
+Students get frustrated when:
+- Concepts are unclear
+- Code isn't working
+- Results don't match expectations
+
+Solutions:
+- Be available for questions
+- Debug code together
+- Celebrate small wins
+- Remind them struggle is part of learning
+
+## Assessment Strategies
+
+Instead of exams:
+- Review project work
+- Conduct code reviews
+- Have students explain concepts
+- Ask them to teach peers
+
+## Conclusion
+
+Effective teaching requires patience, clear communication, and genuine interest in student progress. Every expert was once a beginner!`
+  }
+};
+
+const { id } = Astro.params;
+const post = blogPosts[id];
+
+if (!post) {
+  return Astro.redirect('/blog');
+}
+---
+
+<Layout title={post.title}>
+  <style>
+    h1 {
+      font-size: 1.8em;
+      font-weight: bold;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      margin-top: 0;
+    }
+
+    .post-meta {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #d0d0d0;
+      color: #666;
+      font-size: 0.95em;
+    }
+
+    .post-meta span {
+      display: flex;
+      gap: 5px;
+    }
+
+    .post-meta strong {
+      color: #000;
+    }
+
+    .post-content {
+      font-size: 0.95em;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    .post-content p {
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+
+    .post-content h2 {
+      font-size: 1.3em;
+      font-weight: bold;
+      margin: 30px 0 15px 0;
+      color: #000;
+    }
+
+    .post-content h3 {
+      font-size: 1.1em;
+      font-weight: bold;
+      margin: 20px 0 10px 0;
+      color: #222;
+    }
+
+    .post-content ul, .post-content ol {
+      margin: 15px 0 15px 30px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .post-content code {
+      background-color: #f5f5f5;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+
+    .post-content pre {
+      background-color: #f5f5f5;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 15px 0;
+      border: 1px solid #d0d0d0;
+    }
+
+    .post-content pre code {
+      background: none;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.5em;
+      }
+
+      .post-meta {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .post-content {
+        font-size: 0.9em;
+      }
+
+      .post-content h2 {
+        font-size: 1.2em;
+      }
+    }
+  </style>
+
+  <article>
+    <h1>{post.title}</h1>
+    <div class="post-meta">
+      <span><strong>Date:</strong> {post.date}</span>
+      <span><strong>Author:</strong> {post.author}</span>
+    </div>
+    <div class="post-content" set:html={post.content.replace(/\n/g, '<br/>')}></div>
+  </article>
+</Layout>

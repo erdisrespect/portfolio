@@ -1,0 +1,104 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const projects = [
+  {
+    id: "1",
+    title: "Persian RAG System (Offline)",
+    description: "A complete Retrieval-Augmented Generation system for Persian language, working offline without internet connection."
+  },
+  {
+    id: "2",
+    title: "AI & Excel Curriculum",
+    description: "Comprehensive teaching materials for integrating AI with Excel. Includes practical exercises and real-world examples."
+  },
+  {
+    id: "3",
+    title: "Python AI Learning Platform",
+    description: "An interactive platform designed to teach Python programming fundamentals with focus on AI and machine learning."
+  },
+  {
+    id: "4",
+    title: "Computer Services Management System",
+    description: "Custom software solution for managing computer services and printing business operations."
+  },
+  {
+    id: "5",
+    title: "Chatbot for Business Automation",
+    description: "AI-powered chatbot solution for automating customer support and business inquiries using NLP."
+  }
+];
+---
+
+<Layout title="Projects">
+  <style>
+    h1 {
+      font-size: 1.5em;
+      font-weight: bold;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+      margin-top: 0;
+    }
+
+    .projects-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .project {
+      padding: 20px;
+      border: 1px solid #d0d0d0;
+      border-radius: 12px;
+      background-color: #ffffff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: #000;
+      display: block;
+    }
+
+    .project:hover {
+      border-color: #999;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .project h2 {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #000;
+    }
+
+    .project p {
+      margin-bottom: 0;
+      line-height: 1.6;
+      font-size: 0.95em;
+      color: #555;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.2em;
+      }
+
+      .project {
+        padding: 15px;
+      }
+
+      .project h2 {
+        font-size: 1.1em;
+      }
+    }
+  </style>
+
+  <h1>My Projects</h1>
+  <div class="projects-grid">
+    {projects.map(project => (
+      <a href={`/projects/${project.id}`} class="project">
+        <h2>{project.title}</h2>
+        <p>{project.description}</p>
+      </a>
+    ))}
+  </div>
+</Layout>
