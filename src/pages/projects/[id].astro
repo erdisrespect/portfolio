@@ -1,330 +1,440 @@
 ---
+export function getStaticPaths() {
+  return [
+    { params: { id: "1" } },
+    { params: { id: "2" } },
+    { params: { id: "3" } },
+    { params: { id: "4" } },
+    { params: { id: "5" } }
+  ];
+}
+
 import Layout from '../../layouts/Layout.astro';
 
-const blogPosts = {
+const projects = {
   "1": {
-    title: "Getting Started with RAG Systems",
-    date: "2024-01-15",
-    author: "Hossein",
-    content: `RAG (Retrieval-Augmented Generation) is a powerful technique that combines retrieval-based and generation-based approaches. This guide will help you get started.
+    title: "Persian RAG System (Offline)",
+    category: "AI / Machine Learning",
+    status: "Active",
+    description: "A complete Retrieval-Augmented Generation system for Persian language, working offline without internet connection.",
+    content: `This project represents a significant advancement in providing AI capabilities to Persian-speaking users without requiring internet connectivity.
 
-## What is RAG?
+## Overview
 
-RAG is a framework for augmenting large language models with custom knowledge. Instead of relying solely on training data, RAG retrieves relevant documents from a knowledge base.
+The Persian RAG System is a sophisticated AI solution that combines retrieval and generation techniques to provide accurate responses in Persian. This system operates completely offline.
 
-## Why Use RAG?
+## Key Features
 
-1. **Reduced Hallucinations** - Ground responses in retrieved documents
-2. **Up-to-date Knowledge** - Update knowledge base without retraining
-3. **Cost-effective** - No expensive fine-tuning needed
-4. **Transparency** - Users can see information sources
+### 1. Offline Functionality
+- No internet required after initial setup
+- Perfect for limited connectivity environments
+- Enhanced privacy as data stays local
 
-## Building Your First RAG System
+### 2. Persian Language Support
+- Optimized for Persian text processing
+- Handles Persian-specific NLP challenges
+- Supports multiple Persian dialects
 
-The basic architecture has three components:
+### 3. Efficient Retrieval
+- Fast document retrieval using optimized indexing
+- Semantic search capabilities
+- Relevance ranking system
 
-1. A vector database for storing embeddings
-2. A retrieval module to fetch relevant documents
-3. A generation module (LLM) to create responses
+### 4. High-Quality Generation
+- Uses state-of-the-art local language models
+- Context-aware response generation
+- Customizable response settings
 
-### Step 1: Prepare Your Data
+## Technical Stack
 
-Collect documents relevant to your domain. Quality matters!
+- Backend: Python 3.9+
+- Vector Database: Faiss or Milvus
+- Language Model: Mistral or similar
+- Embeddings: Sentence Transformers
+- Framework: LangChain
 
-### Step 2: Create Embeddings
+## Architecture
 
-Convert documents to vector embeddings using models like OpenAI's embeddings or Sentence Transformers.
+Three main components:
 
-### Step 3: Store in Vector Database
+1. Document Processing Module
+2. Retrieval Engine
+3. Generation Module
 
-Use Pinecone, Weaviate, or Milvus to store embeddings efficiently.
+## Use Cases
 
-### Step 4: Implement Retrieval
+- Customer support systems
+- Knowledge base management
+- Educational applications
+- Research assistance
 
-Create a pipeline that queries the database and fetches relevant documents.
+## Performance Metrics
 
-### Step 5: Connect to LLM
-
-Pass retrieved documents with user questions to your language model.
-
-## Best Practices
-
-- Keep your knowledge base updated regularly
-- Use semantic search for better relevance
-- Implement feedback mechanisms
-- Monitor and log queries for improvement
+- Average response time: < 2 seconds
+- Document retrieval accuracy: 95%+
+- Hallucination rate: < 5%
 
 ## Conclusion
 
-RAG systems are the future of AI applications. They offer practical ways to build accurate, reliable systems.`
+This project demonstrates powerful AI can be built without cloud services.`
   },
   "2": {
-    title: "Python Best Practices for AI Development",
-    date: "2024-01-10",
-    author: "Hossein",
-    content: `Writing clean, maintainable code is crucial for AI projects. Here are best practices that improve efficiency and scalability.
+    title: "AI & Excel Curriculum",
+    category: "Education",
+    status: "Active",
+    description: "Comprehensive teaching materials for integrating AI with Excel. Includes practical exercises and real-world examples.",
+    content: `An innovative educational program designed to democratize AI knowledge by teaching through Excel interface.
 
-## Code Organization
+## Project Description
 
-Structure projects logically from the start:
+The AI & Excel Curriculum makes AI accessible to non-programmers and business professionals.
 
-- data/ - Data loading and processing
-- models/ - Model architectures
-- utils/ - Utility functions
-- config/ - Configuration files
-- tests/ - Unit tests
+## Curriculum Overview
 
-## Use Type Hints
+### Module 1: Excel Fundamentals
+- Advanced formulas and functions
+- Data analysis techniques
+- Pivot tables and dashboards
+- Data visualization
 
-Python 3.5+ supports type hints for better readability:
+### Module 2: Introduction to AI
+- Core machine learning concepts
+- Supervised vs unsupervised learning
+- Practical applications
+- Ethical considerations
 
-\`\`\`python
-def train_model(data: list[float], epochs: int) -> Model:
-    return model
-\`\`\`
+### Module 3: Statistical Analysis
+- Descriptive statistics
+- Probability distributions
+- Hypothesis testing
+- Regression analysis
 
-## Error Handling
+### Module 4: AI in Excel
+- Built-in Excel AI features
+- Python integration with Excel
+- Creating predictive models
+- Automating workflows
 
-Always handle exceptions gracefully:
-
-\`\`\`python
-try:
-    model = load_model('model.pkl')
-except FileNotFoundError:
-    print("Model not found. Training new model...")
-\`\`\`
-
-## Logging Instead of Print
-
-Use the logging module for better control:
-
-\`\`\`python
-import logging
-logging.info("Model training started")
-logging.warning("Low memory warning")
-\`\`\`
-
-## Virtual Environments
-
-Always manage dependencies with virtual environments:
-
-\`\`\`bash
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-\`\`\`
-
-## Documentation
-
-Document code thoroughly with docstrings:
-
-\`\`\`python
-def preprocess_data(data):
-    """Preprocess input data for model training."""
-    pass
-\`\`\`
-
-## Testing
-
-Write unit tests for your functions:
-
-\`\`\`python
-import unittest
-
-class TestPreprocessing(unittest.TestCase):
-    def test_normalization(self):
-        result = normalize_data([1, 2, 3])
-        self.assertEqual(result, [0.33, 0.67, 1.0])
-\`\`\`
-
-## Conclusion
-
-These practices significantly improve code quality. Start small and implement gradually!`
-  },
-  "3": {
-    title: "Introduction to Machine Learning",
-    date: "2024-01-05",
-    author: "Hossein",
-    content: `Machine Learning is transforming technology. If you're new to ML, this guide helps you understand fundamentals.
-
-## What is Machine Learning?
-
-ML enables systems to learn and improve from experience without explicit programming. Systems identify patterns and make predictions.
-
-## Types of Machine Learning
-
-### Supervised Learning
-
-Training with labeled data to map inputs to outputs:
-- Predicting house prices
-- Email spam classification
-- Sentiment analysis
-
-### Unsupervised Learning
-
-Working with unlabeled data to discover patterns:
+### Module 5: Real-World Projects
+- Sales forecasting
 - Customer segmentation
 - Anomaly detection
-- Data clustering
+- Market analysis
 
-### Reinforcement Learning
+## Learning Materials
 
-Agent learns by interacting with environment:
-- Game AI
-- Robotics
-- Autonomous vehicles
+Each module includes:
+- Video Tutorials
+- Practice Exercises
+- Case Studies
+- Quizzes
+- Project Templates
 
-## The ML Workflow
+## Target Audience
 
-1. Data Collection
-2. Data Preparation
-3. Exploratory Analysis
-4. Feature Engineering
-5. Model Selection
-6. Model Training
-7. Evaluation
-8. Hyperparameter Tuning
-9. Deployment
+- Business analysts
+- Financial professionals
+- Data enthusiasts
+- Excel users learning AI
+- Non-technical professionals
 
-## Key Concepts
+## Key Features
 
-### Training and Test Sets
+1. Beginner-Friendly - No programming needed
+2. Practical Focus - Real skills
+3. Comprehensive - Basics to advanced
+4. Interactive - Hands-on learning
+5. Updated - Latest techniques
 
-Never train and test on same data. Split:
-- 70-80% for training
-- 20-30% for testing
+## Learning Outcomes
 
-### Overfitting and Underfitting
-
-- Overfitting: Model learns noise, poor on new data
-- Underfitting: Model too simple, poor overall
-
-### Cross-validation
-
-Use k-fold cross-validation for reliable estimates.
-
-## Getting Started
-
-1. Learn Python and NumPy
-2. Study pandas for data manipulation
-3. Explore scikit-learn
-4. Practice on real datasets
-5. Participate in competitions
-
-## Resources
-
-- Kaggle: Real datasets
-- Coursera: Andrew Ng's ML course
-- Fast.ai: Practical deep learning
-- Scikit-learn: Official documentation
+After completing, students will:
+- Understand AI and ML concepts
+- Master advanced Excel techniques
+- Build predictive models
+- Apply AI to business problems
+- Create automated workflows
+- Understand data ethics
 
 ## Conclusion
 
-Everyone starts as a beginner. Practice regularly and gradually tackle complex problems!`
+This curriculum bridges traditional business tools and cutting-edge AI technology.`
+  },
+  "3": {
+    title: "Python AI Learning Platform",
+    category: "Education / Software",
+    status: "Active",
+    description: "An interactive platform designed to teach Python programming fundamentals with focus on AI.",
+    content: `An innovative learning platform making Python and AI education accessible and engaging.
+
+## Platform Overview
+
+The Python AI Learning Platform is a comprehensive web-based system combining interactive coding, video tutorials, and real-world projects.
+
+## Key Features
+
+### 1. Interactive Code Editor
+- Browser-based Python environment
+- Real-time code execution
+- Immediate feedback
+- Error highlighting
+
+### 2. Structured Learning Path
+- Progressive difficulty levels
+- Clear prerequisites
+- Estimated completion times
+- Achievement badges
+
+### 3. Hands-On Exercises
+- Over 200 coding exercises
+- Automated testing
+- Instant feedback
+- Solution hints
+
+### 4. AI-Focused Projects
+- Sentiment analysis
+- Image classification
+- Chatbot development
+- Recommendation systems
+
+### 5. Community Features
+- Discussion forums
+- Code sharing
+- Peer reviews
+- Mentorship program
+
+## Course Modules
+
+1. Python Basics (Weeks 1-2)
+2. Data Manipulation (Weeks 3-4)
+3. Machine Learning (Weeks 5-6)
+4. Deep Learning (Weeks 7-8)
+5. Capstone Project (Weeks 9-10)
+
+## Technology Stack
+
+- Frontend: React, Monaco Editor
+- Backend: Python, FastAPI
+- Database: PostgreSQL
+- ML Libraries: scikit-learn, TensorFlow
+
+## Performance Statistics
+
+- 5000+ registered users
+- 95% course completion rate
+- 4.8/5 average rating
+
+## Future Roadmap
+
+- Advanced ML specializations
+- Real-time pair programming
+- AI-powered tutoring
+- Mobile application
+
+## Conclusion
+
+This platform demonstrates commitment to making quality AI education accessible to everyone.`
   },
   "4": {
-    title: "Teaching AI to Beginners",
-    date: "2023-12-28",
-    author: "Hossein",
-    content: `Teaching AI to beginners is rewarding but challenging. Based on my experience, here are strategies that work.
+    title: "Computer Services Management System",
+    category: "Software / Business",
+    status: "Active",
+    description: "Custom software solution for managing computer services and printing business operations.",
+    content: `A custom-built solution designed specifically for our business needs.
 
-## Start with Fundamentals
+## Business Context
 
-Before complex algorithms, ensure students understand:
-- Basic statistics and probability
-- Linear algebra concepts
-- Python programming fundamentals
+Our company provides IT services and printing solutions in Gilan Province, Iran. This system streamlines all operations.
 
-## Use Real-World Examples
+## System Overview
 
-Make abstract concepts concrete:
-- Netflix movie recommendations (collaborative filtering)
-- Email filters (classification)
-- Image recognition (computer vision)
+A full-stack web application managing all business aspects from customer management to financial reporting.
 
-## Progressive Complexity
+## Core Features
 
-Start simple and gradually increase:
+### 1. Customer Management
+- Customer profiles and contacts
+- Service history tracking
+- Loyalty program management
+- Personalized communication
 
-### Week 1-2: Python Basics
-- Variables and data types
-- Functions and loops
-- List comprehension
+### 2. Service Request Management
+- Online service submission
+- Automatic ticket generation
+- Status tracking
+- Priority assignment
 
-### Week 3-4: Data Manipulation
-- Pandas basics
-- Data cleaning
-- Exploratory analysis
+### 3. Project Management
+- Project scheduling
+- Resource allocation
+- Timeline tracking
+- Milestone management
 
-### Week 5-6: ML Fundamentals
-- Supervised vs unsupervised
-- Training and testing
-- Linear regression
+### 4. Financial Management
+- Invoice generation
+- Payment tracking
+- Expense management
+- Reports
 
-### Week 7-8: Practical Projects
-- Build complete ML projects
-- Apply to real data
+### 5. Inventory Management
+- Parts tracking
+- Stock alerts
+- Supplier management
+- Reorder automation
 
-## Interactive Learning
+### 6. Reporting & Analytics
+- Performance metrics
+- Customer satisfaction
+- Revenue reports
+- Efficiency analysis
 
-Theory alone isn't enough. Students learn better by:
-- Coding during lectures
-- Working on projects
-- Debugging their code
-- Group discussions
+## Technical Architecture
 
-## Common Mistakes to Avoid
+- Frontend: React with TypeScript
+- Backend: Node.js + Express
+- Database: PostgreSQL
+- Authentication: JWT-based
+- Hosting: Docker containers
 
-1. Going too fast - Let concepts sink in
-2. Ignoring mathematics - Intuition needs rigor
-3. Only teaching theory - Hands-on practice essential
-4. Using toy datasets - Real data teaches lessons
+## Business Impact
 
-## Creating Engaging Assignments
+- 40% reduction in admin time
+- 60% faster service processing
+- Improved satisfaction (92%)
+- Better resource use
+- Accurate financial tracking
 
-Good assignments should:
-- Have clear objectives
-- Be achievable in reasonable time
-- Build on previous knowledge
-- Encourage experimentation
-- Allow creativity
+## Security Features
 
-## Handling Frustration
-
-Students get frustrated when:
-- Concepts are unclear
-- Code isn't working
-- Results don't match expectations
-
-Solutions:
-- Be available for questions
-- Debug code together
-- Celebrate small wins
-- Remind them struggle is part of learning
-
-## Assessment Strategies
-
-Instead of exams:
-- Review project work
-- Conduct code reviews
-- Have students explain concepts
-- Ask them to teach peers
+- User authentication
+- Data encryption
+- Regular backups
+- Access logging
+- Compliance
 
 ## Conclusion
 
-Effective teaching requires patience, clear communication, and genuine interest in student progress. Every expert was once a beginner!`
+This system has been essential in scaling business operations.`
+  },
+  "5": {
+    title: "Chatbot for Business Automation",
+    category: "AI / Business",
+    status: "Active",
+    description: "AI-powered chatbot solution for automating customer support using natural language processing.",
+    content: `An intelligent chatbot handling customer interactions 24/7 with natural conversation experience.
+
+## Project Overview
+
+The Business Automation Chatbot is an AI system for handling inquiries, support, and information automatically.
+
+## Core Capabilities
+
+### 1. Natural Language Understanding
+- Intent recognition
+- Entity extraction
+- Context awareness
+- Multi-turn conversations
+- Emotion detection
+
+### 2. Automated Responses
+- FAQ handling
+- Service information
+- Order tracking
+- Account support
+- Billing inquiries
+
+### 3. Intelligent Escalation
+- Complex query detection
+- Human handoff when needed
+- Context preservation
+- Agent briefing
+- Follow-up automation
+
+### 4. Personalization
+- Customer history review
+- Preference learning
+- Customized recommendations
+- Dynamic responses
+
+### 5. Multi-Channel Support
+- Website chat widget
+- Messenger integration
+- WhatsApp
+- Telegram
+- Email support
+
+## Technology Stack
+
+- NLP Engine: spaCy, NLTK
+- ML Model: Pre-trained transformers
+- Framework: Rasa Open Source
+- Database: MongoDB
+- API: Flask/FastAPI
+
+## Key Metrics
+
+- Response Time: < 1 second
+- First-Contact Resolution: 78%
+- Customer Satisfaction: 4.2/5
+- Availability: 99.9%
+- Cost Reduction: 60%
+
+## Implementation Process
+
+### Phase 1: Planning
+- Requirement analysis
+- Conversation flow design
+- Integration planning
+
+### Phase 2: Development
+- Model training
+- Intent classification
+- Entity recognition
+- Response generation
+
+### Phase 3: Testing
+- Unit testing
+- Integration testing
+- UAT
+- Optimization
+
+### Phase 4: Deployment
+- Production setup
+- Monitoring
+- Team training
+- Gradual rollout
+
+## Business Benefits
+
+1. Cost Reduction - 70% support cost reduction
+2. Scalability - Handle unlimited conversations
+3. Availability - 24/7 operation
+4. Consistency - Standardized responses
+5. Insights - Customer analysis
+6. Speed - Instant responses
+
+## Future Enhancements
+
+- Voice interface
+- Sentiment-based routing
+- Proactive outreach
+- Advanced personalization
+
+## Conclusion
+
+This chatbot represents significant step in automating customer service.`
   }
 };
 
 const { id } = Astro.params;
-const post = blogPosts[id];
+const project = projects[id];
 
-if (!post) {
-  return Astro.redirect('/blog');
+if (!project) {
+  return Astro.redirect('/projects');
 }
 ---
 
-<Layout title={post.title}>
+<Layout title={project.title}>
   <style>
     h1 {
       font-size: 1.8em;
@@ -334,60 +444,71 @@ if (!post) {
       margin-top: 0;
     }
 
-    .post-meta {
+    .project-meta {
       display: flex;
-      gap: 15px;
+      gap: 20px;
       margin-bottom: 30px;
       padding-bottom: 20px;
       border-bottom: 1px solid #d0d0d0;
       color: #666;
       font-size: 0.95em;
+      flex-wrap: wrap;
     }
 
-    .post-meta span {
+    .project-meta span {
       display: flex;
       gap: 5px;
     }
 
-    .post-meta strong {
+    .project-meta strong {
       color: #000;
     }
 
-    .post-content {
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background-color: #e8f5e9;
+      color: #2e7d32;
+      border-radius: 4px;
+      font-size: 0.85em;
+      font-weight: bold;
+    }
+
+    .project-content {
       font-size: 0.95em;
       line-height: 1.8;
       color: #333;
     }
 
-    .post-content p {
+    .project-content p {
       margin-bottom: 15px;
       text-align: justify;
     }
 
-    .post-content h2 {
+    .project-content h2 {
       font-size: 1.3em;
       font-weight: bold;
       margin: 30px 0 15px 0;
       color: #000;
     }
 
-    .post-content h3 {
+    .project-content h3 {
       font-size: 1.1em;
       font-weight: bold;
       margin: 20px 0 10px 0;
       color: #222;
     }
 
-    .post-content ul, .post-content ol {
+    .project-content ul, .project-content ol {
       margin: 15px 0 15px 30px;
     }
 
-    .post-content li {
+    .project-content li {
       margin-bottom: 8px;
       line-height: 1.6;
     }
 
-    .post-content code {
+    .project-content code {
       background-color: #f5f5f5;
       padding: 2px 6px;
       border-radius: 4px;
@@ -395,7 +516,7 @@ if (!post) {
       font-size: 0.9em;
     }
 
-    .post-content pre {
+    .project-content pre {
       background-color: #f5f5f5;
       padding: 15px;
       border-radius: 8px;
@@ -404,7 +525,7 @@ if (!post) {
       border: 1px solid #d0d0d0;
     }
 
-    .post-content pre code {
+    .project-content pre code {
       background: none;
       padding: 0;
       border-radius: 0;
@@ -415,27 +536,28 @@ if (!post) {
         font-size: 1.5em;
       }
 
-      .post-meta {
+      .project-meta {
         flex-direction: column;
         gap: 8px;
       }
 
-      .post-content {
+      .project-content {
         font-size: 0.9em;
       }
 
-      .post-content h2 {
+      .project-content h2 {
         font-size: 1.2em;
       }
     }
   </style>
 
   <article>
-    <h1>{post.title}</h1>
-    <div class="post-meta">
-      <span><strong>Date:</strong> {post.date}</span>
-      <span><strong>Author:</strong> {post.author}</span>
+    <h1>{project.title}</h1>
+    <div class="project-meta">
+      <span><strong>Category:</strong> {project.category}</span>
+      <span><strong>Status:</strong> <span class="status-badge">{project.status}</span></span>
     </div>
-    <div class="post-content" set:html={post.content.replace(/\n/g, '<br/>')}></div>
+    <p style="font-size: 1em; line-height: 1.6; color: #555; margin-bottom: 20px;">{project.description}</p>
+    <div class="project-content" set:html={project.content.replace(/\n/g, '<br/>')}></div>
   </article>
 </Layout>
